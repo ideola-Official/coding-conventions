@@ -4,6 +4,7 @@
 |버전|일자|수정사항|작성자
 |:---:|:---:|:---:|:---:|
 |1.0|2025-04-22|문서 작성|김소희, 최지민, 조상준|
+|1.1|2026-04-24|폴더구조 변경|박준성|
 
 ## 1. 개요
 ### 문서 개요
@@ -50,21 +51,20 @@
   - 예시:`user-info, my-page`
 
 ## 5. 폴더 구조
-- components : 재사용할 수 있는 코드들
-- public : 파비콘
-- assets
-  - assets/icons : 아이콘
-    - 아이콘은 페이지별로 폴더를 만들어서 저장한다.
-      - 폴더는 소문자만 사용하며, 2단어 이상일 시 '-' 를 사용한다.
-    - 쓰이는 페이지가 2개 이상일 시 common 폴더에 저장한다.
-      - common/where.txt 파일에 어느 페이지에서 사용되는지 작성한다.
-- page
-  - 화면별로 폴더를 생성하며, 폴더명은 대문자로 시작하며, 카멜케이스로 작성한다.
-  - jsx, css 파일을 포함한다.
-- database
-  - database/url : 백엔드, 도메인 주소
-  - database/apiRequest : accessToken 전달 코드
-  - 이외 폴더 : 폴더명은 대문자, 카멜케이스로 작성하며 기능에 맞는 jsx 파일을 포함한다.
+### Front-end(React.js, Next.js)
+- 프로젝트 아키텍처
+  - FSD(Feature-Sliced Design)
+  - `app/` : 앱 전역 설정 (ex. 라우팅)
+  - `entities/` : 비즈니스 쿼리 및 엔티티 (read only)
+  - `feature/` : 사용자 상호 작용 관련 비즈니스 로직 (write only)
+  - `shared/` : 재사용 가능한 범용 코드
+  - `widgets/` : 페이지의 독립적인 블록
+  - `page/` : 페이지(라우트) 단위
+
+- 디자인 패턴
+  - Atomic pattren (`shared/ui/`에 Atomics 계층을 둬 재사용성 최적화)
+  -  
+ ### Back-end(Node.js, Express, Nest.js)
  
    
 ## 6. 라우터 경로 규칙
